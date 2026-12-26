@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eDistrict - Government of Odisha</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #333333;
+    background-color: #ffffff;
+    line-height: 1.45;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* ================= TOP HEADER ================= */
+  .top-header {
+    background: #ffffff;
+    border-bottom: 4px solid #16489a;
+    padding: 6px 15px;
+  }
+
+  .top-header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .emblem {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid #16489a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: bold;
+    color: #16489a;
+    text-align: center;
+    line-height: 1.1;
+    background: #f0f5ff;
+  }
+
+  .brand-text h1 {
+    font-size: 15px;
+    color: #16489a;
+    font-weight: bold;
+    line-height: 1.2;
+  }
+
+  .brand-text p {
+    font-size: 13px;
+    color: #333;
+  }
+
+  .leaders {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .leader {
+    text-align: center;
+    font-size: 8px;
+    color: #333;
+  }
+
+  .leader-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #d9e2ec;
+    border: 1px solid #bcccdc;
+    margin: 0 auto 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #16489a;
+    font-weight: bold;
+  }
+
+  /* ================= NAV / HAMBURGER BAR ================= */
+  .nav-bar {
+    background: #16489a;
+    height: 28px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 20px;
+  }
+
+  .hamburger {
+    width: 22px;
+    height: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .hamburger span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: #ffffff;
+  }
+
+  /* ================= HERO SECTION ================= */
+  .hero {
+    background: linear-gradient(180deg, #0b3c91 0%, #1049a8 70%, #ffffff 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 25px 15px 15px;
+  }
+
+  .hero-banner-box {
+    max-width: 420px;
+    margin: 0 auto 18px;
+    background: #e6cc99;
+    border: 3px solid #c9a66b;
+    padding: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+  }
+
+  .cert-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cert-strip {
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #ffffff;
+    border-radius: 6px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.25), 0 2px 3px rgba(0,0,0,0.2);
+    text-shadow: 0 1px 1px rgba(0,0,0,0.3);
+  }
+
+  .strip-orange { background: #d96b27; }
+  .strip-gray   { background: #8c8c8c; }
+  .strip-yellow { background: #f2b705; color: #ffffff; }
+  .strip-blue   { background: #5b9bd5; }
+  .strip-green  { background: #4ea72e; }
+
+  .hero h2 {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #ffffff;
+  }
+
+  .hero p {
+    max-width: 760px;
+    margin: 0 auto 10px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #f0f4ff;
+  }
+
+  /* ================= e-CERTIFICATES SECTION ================= */
+  .section-certificates {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 10px 15px 35px;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #2b2b2b;
+    margin-bottom: 18px;
+  }
+
+  /* Accordion */
+  .accordion-item {
+    margin-bottom: 8px;
+  }
+
+  .accordion-header {
+    background: #f2f4f7;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    border: 1px solid #e2e6ea;
+  }
+
+  .accordion-header .toggle-icon {
+    font-size: 16px;
+    font-weight: bold;
+    color: #555;
+  }
+
+  .accordion-content {
+    padding: 14px 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    background: #ffffff;
+  }
+
+  .accordion-item.collapsed .accordion-content {
+    display: none;
+  }
+
+  /* Certificate Buttons */
+  .cert-btn {
+    background: #f4f7fc;
+    border: 1px solid #e3eaf3;
+    border-radius: 5px;
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: bold;
+    color: #222;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 44px;
+  }
+
+  .cert-btn .badge {
+    position: absolute;
+    right: 5px;
+    bottom: 4px;
+    font-size: 9px;
+    color: #2b7bb9;
+    font-weight: normal;
+  }
+
+  /* ================= BIG ACTION CARDS SECTION ================= */
+  .action-banners {
+    background: #0c438e;
+    padding: 35px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .banner-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 24px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    cursor: pointer;
+  }
+
+  /* Card 1: Check Application Status */
+  .card-status {
+    background: #ffffff;
+    border: 5px double #1049a8;
+    color: #1049a8;
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .status-icon-box {
+    width: 55px;
+    height: 55px;
+    border: 3px solid #1049a8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: #f2b705;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+
+  /* Card 2: Verify Your Certificate */
+  .card-verify {
+    background: linear-gradient(90deg, #0c6638 0%, #0c6638 48%, #0ea34b 48%, #0ea34b 100%);
+    color: #ffffff;
+    position: relative;
+    min-height: 120px;
+  }
+
+  .verify-circle {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 8px solid #129c4e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    color: #0c6638;
+    flex-shrink: 0;
+  }
+
+  .verify-right {
+    text-align: center;
+  }
+
+  .doc-icon {
+    font-size: 34px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .verify-right span {
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  /* Card 3: Register Yourself */
+  .card-register {
+    background: #ffffff;
+    color: #111111;
+    font-size: 21px;
+    font-weight: bold;
+  }
+
+  .reg-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #e3f2fd;
+    border: 5px solid #1e73be;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    color: #1e73be;
+    flex-shrink: 0;
+  }
+
+  /* Card 4: Summary Report */
+  .card-summary {
+    background: #ffffff;
+    color: #111111;
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+  .summary-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #52b749;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: #333333;
+    flex-shrink: 0;
+  }
+
+  /* ================= PARTNER LOGOS SECTION ================= */
+  .partners-section {
+    background: #eef5fc;
+    padding: 35px 15px;
+  }
+
+  .partners-grid {
+    max-width: 520px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .partner-box {
+    background: #ffffff;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+    color: #16489a;
+    border: 1px solid #dce6f2;
+  }
+
+  /* ================= FAQ SECTION ================= */
+  .faq-section {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 30px 15px 40px;
+  }
+
+  .faq-title {
+    text-align: center;
+    font-size: 21px;
+    font-weight: bold;
+    color: #222222;
+    margin-bottom: 18px;
+  }
+
+  .faq-item {
+    background: #f5f6f8;
+    border-bottom: 1px solid #e1e4e8;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .faq-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: bold;
+    color: #1b8a6b;
+  }
+
+  .faq-icon {
+    color: #1b8a6b;
+    font-size: 15px;
+  }
+
+  .faq-arrow {
+    color: #444;
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  .faq-answer {
+    display: none;
+    background: #ffffff;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #444;
+    border: 1px solid #e1e4e8;
+    border-top: none;
+  }
+
+  .faq-item.open + .faq-answer {
+    display: block;
+  }
+
+  /* ================= FOOTER ================= */
+  .footer {
+    background: #ffffff;
+    border-top: 1px solid #e2e6ea;
+    padding: 24px 15px 35px;
+    text-align: center;
+    font-size: 12px;
+    color: #444444;
+  }
+
+  .footer .contact-line {
+    max-width: 620px;
+    margin: 0 auto 10px;
+    line-height: 1.5;
+  }
+
+  .footer .helpline {
+    margin-bottom: 18px;
+  }
+
+  .footer h3 {
+    font-size: 20px;
+    color: #222222;
+    margin-bottom: 18px;
+  }
+
+  .support-address {
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: left;
+    display: flex;
+    gap: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #333;
+  }
+
+  .pin-icon {
+    color: #1e73be;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 640px) {
+    .accordion-content {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .leaders {
+      display: none;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .accordion-content {
+      grid-template-columns: 1fr;
+    }
+    .partners-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= TOP HEADER ================= -->
+<header class="top-header">
+  <div class="top-header-inner">
+    <div class="logo-area">
+      <div class="emblem">ओडिशा<br>SEAL</div>
+      <div class="brand-text">
+        <h1>eDistrict</h1>
+        <p>Government of Odisha</p>
+      </div>
+    </div>
+
+    <div class="leaders">
+      <div class="leader">
+        <div class="leader-avatar">👤</div>
+        <div>Governor</div>
+      </div>
+      <div class="leader">
+        <div class="leader-avatar">👤</div>
+        <div>Chief Minister</div>
+      </div>
+      <div class="leader">
+        <div class="leader-avatar">👤</div>
+        <div>Minister</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= NAV BAR ================= -->
+<div class="nav-bar">
+  <div class="hamburger" title="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+
+<!-- ================= HERO SECTION ================= -->
+<section class="hero">
+  <div class="hero-banner-box">
+    <div class="cert-stack">
+      <div class="cert-strip strip-orange">Resident Certificate</div>
+      <div class="cert-strip strip-gray">Income Certificate</div>
+      <div class="cert-strip strip-yellow">Guardianship Certificate</div>
+      <div class="cert-strip strip-blue">Scheduled Caste Certificate</div>
+      <div class="cert-strip strip-green">Scheduled Tribe Certificate</div>
+    </div>
+  </div>
+
+  <h2>eDistrict</h2>
+  <p>
+    The e-District portal involves integrated and seamless delivery of citizen services by district administration through automation of workflow, back end digitization, integration and process redesigning across participating sections/departments for providing services in a most efficient manner to the citizens.
+  </p>
+  <p>
+    In an attempt to fulfil this vision, the Government of Odisha has implemented the ServicePlus platform of NIC to provide services to citizens.
+  </p>
+</section>
+
+<!-- ================= e-CERTIFICATES SECTION ================= -->
+<section class="section-certificates">
+  <h2 class="section-title">e-Certificates</h2>
+
+  <!-- Department 1 (Expanded) -->
+  <div class="accordion-item">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Revenue &amp; Disaster Management Department</span>
+      <span class="toggle-icon">−</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">Resident Certificate <span class="badge">↗</span></a>
+      <a href="#" class="cert-btn">Income Certificate <span class="badge">↗</span></a>
+      <a href="#" class="cert-btn">Guardianship Certificate <span class="badge">↗</span></a>
+      <a href="#" class="cert-btn">Scheduled Caste Certificate <span class="badge">↗</span></a>
+      <a href="#" class="cert-btn">Scheduled Tribe Certificate <span class="badge">↗</span></a>
+      <a href="#" class="cert-btn">Income and Asset Certificate <span class="badge">↗</span></a>
+      <a href="#" class="cert-btn">Legal Heir Certificate <span class="badge">↗</span></a>
+      <a href="#" class="cert-btn">OBC Certificate <span class="badge">↗</span></a>
+      <a href="#" class="cert-btn">SEBC Certificate <span class="badge">↗</span></a>
+      <a href="#" class="cert-btn">Solvency Certificate <span class="badge">↗</span></a>
+      <a href="#" class="cert-btn">Certified Copy of RoR <span class="badge">↗</span></a>
+    </div>
+  </div>
+
+  <!-- Other Departments (Collapsed) -->
+  <div class="accordion-item collapsed">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Directorate of Horticulture</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">Horticulture Registration <span class="badge">↗</span></a>
+      <a href="#" class="cert-btn">Nursery License <span class="badge">↗</span></a>
+    </div>
+  </div>
+
+  <div class="accordion-item collapsed">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Energy Department</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">Electrical Contractor License <span class="badge">↗</span></a>
+    </div>
+  </div>
+
+  <div class="accordion-item collapsed">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Directorate of Animal Husbandry and Veterinary Services</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">Veterinary Service <span class="badge">↗</span></a>
+    </div>
+  </div>
+
+  <div class="accordion-item collapsed">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Directorate of Fisheries</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">Fisheries Registration <span class="badge">↗</span></a>
+    </div>
+  </div>
+
+  <div class="accordion-item collapsed">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Odia Language Literature &amp; Culture Department</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">Cultural Certificate <span class="badge">↗</span></a>
+    </div>
+  </div>
+
+  <div class="accordion-item collapsed">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Health &amp; Family Welfare</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">Health Welfare Certificate <span class="badge">↗</span></a>
+    </div>
+  </div>
+
+  <div class="accordion-item collapsed">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Higher Education</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">Higher Education Certificate <span class="badge">↗</span></a>
+    </div>
+  </div>
+
+  <div class="accordion-item collapsed">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>School and Mass Education</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">School Education Certificate <span class="badge">↗</span></a>
+    </div>
+  </div>
+
+  <div class="accordion-item collapsed">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Dhenkanal Regional Improvement Trust</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">Trust Certificate <span class="badge">↗</span></a>
+    </div>
+  </div>
+
+  <div class="accordion-item collapsed">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>High Court</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">High Court Service <span class="badge">↗</span></a>
+    </div>
+  </div>
+
+  <div class="accordion-item collapsed">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Odisha University of Agriculture and Technology Bhubaneswar</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">OUAT Certificate <span class="badge">↗</span></a>
+    </div>
+  </div>
+
+  <div class="accordion-item collapsed">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Panchayati Raj &amp; Drinking Water Department</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">Panchayati Raj Certificate <span class="badge">↗</span></a>
+    </div>
+  </div>
+
+  <div class="accordion-item collapsed">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Odisha Hydro Power Corporation Ltd</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">OHPC Service <span class="badge">↗</span></a>
+    </div>
+  </div>
+
+  <div class="accordion-item collapsed">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Revenue &amp; DM, Collector and District Magistrate(PURI)</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">Puri District Service <span class="badge">↗</span></a>
+    </div>
+  </div>
+
+  <div class="accordion-item collapsed">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>Collector and District Magistrate(ANUGUL)</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">Anugul District Service <span class="badge">↗</span></a>
+    </div>
+  </div>
+
+  <div class="accordion-item collapsed">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <span>State Council of Technical Education and Vocational Training</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="accordion-content">
+      <a href="#" class="cert-btn">SCTE&amp;VT Service <span class="badge">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACTION BANNERS SECTION ================= -->
+<section class="action-banners">
+
+  <!-- Check Your Application Status -->
+  <a href="#" class="banner-card card-status">
+    <div class="status-icon-box">✔</div>
+    <div>Check Your<br>Application<br>Status</div>
+  </a>
+
+  <!-- Verify Your Certificate -->
+  <a href="#" class="banner-card card-verify">
+    <div class="verify-circle">🪪</div>
+    <div class="verify-right">
+      <span class="doc-icon">📄</span>
+      <span>Verify Your Certificate</span>
+    </div>
+  </a>
+
+  <!-- Register Yourself -->
+  <a href="#" class="banner-card card-register">
+    <div class="reg-circle">📋✔</div>
+    <div>REGISTER YOURSELF</div>
+  </a>
+
+  <!-- Summary Report -->
+  <a href="#" class="banner-card card-summary">
+    <div class="summary-circle">📊</div>
+    <div>SUMMARY<br>REPORT</div>
+  </a>
+
+</section>
+
+<!-- ================= PARTNER LOGOS SECTION ================= -->
+<section class="partners-section">
+  <div class="partners-grid">
+    <div class="partner-box">DigiLocker</div>
+    <div class="partner-box">ServicePlus</div>
+    <div class="partner-box">e-District</div>
+    <div class="partner-box">india.gov.in</div>
+  </div>
+</section>
+
+<!-- ================= FAQ SECTION ================= -->
+<section class="faq-section">
+  <h2 class="faq-title">Frequently Asked Questions</h2>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-left">
+      <span class="faq-icon">📄</span>
+      <span>How citizen can apply for a Service?</span>
+    </div>
+    <span class="faq-arrow">›</span>
+  </div>
+  <div class="faq-answer">Citizens can register on the portal and select the desired service from the e-Certificates section to submit an online application.</div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-left">
+      <span class="faq-icon">📄</span>
+      <span>How to track my application status online?</span>
+    </div>
+    <span class="faq-arrow">›</span>
+  </div>
+  <div class="faq-answer">Use the "Check Your Application Status" option with your application reference number to view real-time status.</div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-left">
+      <span class="faq-icon">📄</span>
+      <span>How can I take a print of my issued e-Certificate?</span>
+    </div>
+    <span class="faq-arrow">›</span>
+  </div>
+  <div class="faq-answer">Once approved, log in to download the digitally signed PDF certificate and print it.</div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-left">
+      <span class="faq-icon">📄</span>
+      <span>How can one verify the issued e-Certificates?</span>
+    </div>
+    <span class="faq-arrow">›</span>
+  </div>
+  <div class="faq-answer">Click on "Verify Your Certificate" and enter the certificate number to validate authenticity.</div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-left">
+      <span class="faq-icon">📄</span>
+      <span>How can I register my DSC?</span>
+    </div>
+    <span class="faq-arrow">›</span>
+  </div>
+  <div class="faq-answer">Authorized officials can register their Digital Signature Certificate (DSC) from the official portal login panel.</div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <p class="contact-line">
+    In case of any queries related to e-Certificates of Revenue &amp; Disaster Management Department,<br>
+    Please Contact at email eertificate[dot]od[at]odisha[dot]gov[dot]in and Toll Free No. 1800-121-8242
+  </p>
+  <p class="helpline">Sanjog Helpline Number 155335</p>
+
+  <h3>For Technical Support</h3>
+
+  <div class="support-address">
+    <div class="pin-icon">📍</div>
+    <div>
+      Odisha Computer Application Centre,<br>
+      Technical Directorate of Electronics &amp; Information Technology Department, Govt. of Odisha<br>
+      OCAC Building, Plot No.N-1/7-D, Acharya Vihar, Bhubaneswar-751013, Odisha, India
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Accordion toggle
+  function toggleAccordion(header) {
+    const item = header.parentElement;
+    const icon = header.querySelector('.toggle-icon');
+    item.classList.toggle('collapsed');
+    icon.textContent = item.classList.contains('collapsed') ? '+' : '−';
+  }
+
+  // FAQ toggle
+  function toggleFaq(element) {
+    element.classList.toggle('open');
+    const arrow = element.querySelector('.faq-arrow');
+    arrow.textContent = element.classList.contains('open') ? '⌄' : '›';
+  }
+</script>
+
+</body>
+</html>
